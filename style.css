@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   1. GLOBAL & CORE LAYOUT RESET
+   1. GLOBAL & CORE LAYOUT
    ========================================================================== */
 * { 
   box-sizing: border-box; 
@@ -270,23 +270,6 @@ main::-webkit-scrollbar-thumb {
   display: none !important;
 }
 
-/* Artist Display Name text overlay */
-.artist-display {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  right: 15px;
-  background: rgba(255, 255, 255, 0.85);
-  color: #000;
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 8px 0;
-  margin: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
-  z-index: 2;
-}
 
 /* ==========================================================================
    6. YOUTUBE HORIZONTAL VIDEO FEED (ARTIST & DOCUMENTARIES)

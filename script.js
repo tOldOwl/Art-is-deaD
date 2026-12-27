@@ -291,3 +291,104 @@ if (document.readyState === 'loading') {
 } else {
   initializePage();
 }
+// =========================================================================
+// Painting enlarger
+// =========================================================================
+function closeEnlargedView() {
+  const wrapper = document.getElementById('wrapper');
+  const enlargedImg = document.getElementById('enlarged-img');
+  if (wrapper) wrapper.classList.remove('enlarged-mode');
+  if (enlargedImg) enlargedImg.src = '';
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('#close-enlarge-btn') || e.target.closest('#enlarged-view')) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeEnlargedView();
+    return;
+  }
+
+  const btn = e.target.closest('.enlarge-btn');
+  if (!btn) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+
+  const card = btn.closest('.flip3d');
+  const frontImg = card ? card.querySelector('.front img') : null;
+  const wrapper = document.getElementById('wrapper');
+
+  if (!wrapper || !frontImg) return;
+
+  let enlargedView = document.getElementById('enlarged-view');
+  if (!enlargedView) {
+    enlargedView = document.createElement('div');
+    enlargedView.id = 'enlarged-view';
+    enlargedView.innerHTML = `
+      <img id="enlarged-img" src="" alt="Enlarged Painting">
+      <button type="button" id="close-enlarge-btn">Close</button>
+    `;
+    wrapper.prepend(enlargedView);
+  }
+
+  document.getElementById('enlarged-img').src = frontImg.src;
+  wrapper.classList.add('enlarged-mode');
+}, true);
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeEnlargedView();
+});
+// =========================================================================
+// Painting enlarger
+// =========================================================================
+function closeEnlargedView() {
+  const wrapper = document.getElementById('wrapper');
+  const enlargedImg = document.getElementById('enlarged-img');
+  if (wrapper) wrapper.classList.remove('enlarged-mode');
+  if (enlargedImg) enlargedImg.src = '';
+}
+
+document.addEventListener('pointerdown', function(e) {
+  if (e.target.closest('#enlarged-view')) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeEnlargedView();
+    return;
+  }
+
+  const btn = e.target.closest('.enlarge-btn');
+  if (!btn) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const card = btn.closest('.flip3d');
+  const frontImg = card ? card.querySelector('.front img') : null;
+  const wrapper = document.getElementById('wrapper');
+
+  if (!wrapper || !frontImg) return;
+
+  let enlargedView = document.getElementById('enlarged-view');
+  if (!enlargedView) {
+    enlargedView = document.createElement('div');
+    enlargedView.id = 'enlarged-view';
+    enlargedView.innerHTML = `<img id="enlarged-img" src="" alt="Enlarged Painting">`;
+    wrapper.prepend(enlargedView);
+  }
+
+  document.getElementById('enlarged-img').src = frontImg.src;
+  wrapper.classList.add('enlarged-mode');
+}, true);
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.enlarge-btn')) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeEnlargedView();
+});
